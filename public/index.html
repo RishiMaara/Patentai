@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatentAI Generator — AI-Powered Patent Drafting</title>
+    <meta name="description" content="Transform your technical innovation into a complete professionally drafted patent application using Google Gemini AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <div class="logo-icon">⚙</div>
+            <span>Patent<span class="logo-accent">AI</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="#generate-section">Generate</a>
+            <a href="#features-section">Features</a>
+            <a href="#output-section" id="navOutputLink" style="display:none">View Output</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-chip">
+            <span class="chip-dot"></span>
+            Powered by Google Gemini AI
+        </div>
+        <h1>Turn Ideas Into<br><span class="gradient-text">Patent Applications</span></h1>
+        <p class="hero-sub">Describe your invention and our AI generates a complete, professional patent document — abstract, claims, background, and detailed description — in seconds.</p>
+        <div class="hero-actions">
+            <a href="#generate-section" class="btn-primary-hero">Start Generating →</a>
+            <a href="#features-section" class="btn-ghost-hero">See Features</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-val">6</span><span class="stat-label">Patent Sections</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><span class="stat-val">&lt;30s</span><span class="stat-label">Generation Time</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><span class="stat-val">AI</span><span class="stat-label">Legal Language</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="features-section" id="features-section">
+    <div class="container">
+        <div class="section-label">What You Get</div>
+        <h2 class="section-title">Everything You Need for a<br>Professional Patent Draft</h2>
+        <div class="features-grid">
+            <div class="feature-tile">
+                <div class="tile-icon">📄</div>
+                <h3>Complete Draft</h3>
+                <p>Title, Abstract, Background, Summary, Detailed Description, and structured Claims — all generated automatically.</p>
+            </div>
+            <div class="feature-tile">
+                <div class="tile-icon">⚖️</div>
+                <h3>Legal Language</h3>
+                <p>AI uses formal patent-grade legal terminology and standard claim structures used in real patent filings.</p>
+            </div>
+            <div class="feature-tile">
+                <div class="tile-icon">🔍</div>
+                <h3>Prior Art Check</h3>
+                <p>Get an instant preliminary prior-art analysis report alongside your generated patent document.</p>
+            </div>
+            <div class="feature-tile">
+                <div class="tile-icon">📊</div>
+                <h3>Technical Diagram</h3>
+                <p>Auto-generated SVG technical diagram tailored to your field of invention included with every draft.</p>
+            </div>
+            <div class="feature-tile">
+                <div class="tile-icon">📥</div>
+                <h3>Export Ready</h3>
+                <p>Copy to clipboard or download the full patent draft as a formatted .txt file instantly.</p>
+            </div>
+            <div class="feature-tile">
+                <div class="tile-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Google Gemini 1.5 Flash generates a complete professional patent application in under 30 seconds.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== INPUT FORM ========== -->
+<section class="form-section" id="generate-section">
+    <div class="container container-sm">
+        <div class="section-label">Step 1 of 2</div>
+        <h2 class="section-title">Describe Your Innovation</h2>
+        <p class="section-sub">Fill in the details below. The more specific you are, the better the output.</p>
+
+        <div class="form-card">
+            <!-- API Key Input -->
+            <div class="api-key-box">
+                <div class="api-key-header">
+                    <span class="api-key-icon">🔑</span>
+                    <div>
+                        <strong>Your Gemini API Key</strong>
+                        <span class="api-key-hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a></span>
+                    </div>
+                </div>
+                <input type="password" id="apiKeyInput" class="form-control api-key-input"
+                    placeholder="Paste your Gemini API key here (AIzaSy...)" autocomplete="off">
+                <p class="api-key-note">Your key is used only in your browser and never sent to any server.</p>
+            </div>
+            <form id="patentForm" novalidate autocomplete="off">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invTitle">Title of Innovation <span class="required">*</span></label>
+                        <input type="text" id="invTitle" class="form-control"
+                            placeholder="e.g. AI-Based Water Quality Monitoring System" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invField">Field of Invention <span class="required">*</span></label>
+                        <input type="text" id="invField" class="form-control"
+                            placeholder="e.g. Environmental Engineering, Software, Mechanical" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="invDescription">
+                        Technical Description <span class="required">*</span>
+                        <span class="label-hint">— Describe how it works, key components, and the problem it solves</span>
+                    </label>
+                    <textarea id="invDescription" class="form-control form-textarea" rows="7"
+                        placeholder="Describe your invention in detail. Include: what problem does it solve, how does it work, what are its main components or steps, what makes it unique compared to existing solutions..."
+                        required></textarea>
+                    <div class="char-count"><span id="charCount">0</span> characters</div>
+                </div>
+
+                <!-- Error display -->
+                <div id="errorBox" class="error-box" style="display:none">
+                    <span class="error-icon">⚠</span>
+                    <span id="errorText">An error occurred.</span>
+                </div>
+
+                <button type="submit" id="generateBtn" class="generate-btn">
+                    <span id="btnLabel">✦ Generate Patent Draft</span>
+                    <div id="btnSpinner" class="btn-spinner" style="display:none"></div>
+                </button>
+                <p class="form-note">Powered by Google Gemini AI · Results appear below the form</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== OUTPUT SECTION ========== -->
+<section class="output-section" id="output-section" style="display:none">
+    <div class="container container-sm">
+        <div class="section-label">Step 2 of 2</div>
+        <h2 class="section-title">Your Patent Document</h2>
+
+        <!-- Prior Art Banner -->
+        <div class="prior-art-bar" id="priorArtBar">
+            <div class="pa-icon">✔</div>
+            <div class="pa-content">
+                <strong>Prior Art Scan Complete</strong>
+                <p id="priorArtMsg">No identical patents found. Strong novelty potential detected.</p>
+            </div>
+        </div>
+
+        <!-- Document Card -->
+        <div class="patent-card" id="patentCard">
+            <div class="patent-header">
+                <div class="patent-stamp">PATENT APPLICATION DRAFT</div>
+                <div class="patent-meta" id="patentMeta"></div>
+            </div>
+            <div id="patentSections"></div>
+        </div>
+
+        <!-- Diagram -->
+        <div class="diagram-card">
+            <div class="diagram-header">
+                <span class="diagram-icon">◈</span>
+                <span>Technical Overview Diagram</span>
+            </div>
+            <div id="diagramArea" class="diagram-area"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar">
+            <button id="copyBtn" class="action-btn action-copy">
+                <span>📋</span> Copy Full Draft
+            </button>
+            <button id="downloadBtn" class="action-btn action-download">
+                <span>⬇</span> Download .txt
+            </button>
+            <button id="newBtn" class="action-btn action-new">
+                <span>↺</span> New Patent
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-logo">Patent<span class="logo-accent">AI</span> Generator</div>
+        <p class="footer-sub">AI-powered patent drafting · Built with Google Gemini · For research and demonstration purposes</p>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
